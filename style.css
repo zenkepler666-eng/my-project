@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+:root {
+  --blue: #2052dc;
+  --ink: #182437;
+  --muted: #58687f;
+  --line: #dbe2ec;
+  --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: #f5f7fa;
+  font-synthesis: none;
+}
+body, h1, h2, p { margin: 0; }
+button, input, select { color: inherit; font: inherit; background: none; border: none; padding: 0; }
+button, select { cursor: pointer; }
+button { transition: background-color .15s, color .15s; }
+button:focus-visible, select:focus-visible { outline: 3px solid #88b5ff; outline-offset: 2px; }
+input { min-width: 0; width: 100%; outline: none; font-variant-numeric: tabular-nums; }
+button svg { width: 18px; height: 18px; stroke-width: 1.8; stroke: currentColor; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.wrap { width: min(1060px, calc(100% - 80px)); margin-inline: auto; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.bar, .heading, .ratio-line, .drawing-title { display: flex; align-items: center; justify-content: space-between; }
+.bar { height: 72px; }
+.brand, .link, .copy, .ratio-box, .number-box { display: flex; align-items: center; }
+.brand { gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+.brand svg { color: var(--blue); }
+.link { color: var(--muted); font-size: 14px; gap: 7px; min-height: 40px; }
+.link:hover, .copy:hover { color: var(--blue); }
+.heading { align-items: flex-end; margin: clamp(30px, 5vh, 64px) 0 26px; gap: 12px; }
+h1 { font-size: clamp(28px, 3.2vw, 36px); font-weight: 700; letter-spacing: -.02em; }
+.heading p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.heading button { flex-shrink: 0; }
+.workspace {
+  display: grid; grid-template-columns: 1fr 1fr; background: #fff;
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 28px #1c36550b, 0 0 0 1px #23365d0f;
+}
+.controls, .blueprint { min-width: 0; padding: clamp(25px, 3.3vw, 40px); }
+label { font-weight: 600; font-size: 15px; }
+.ratio-box, .number-box {
+  background: #fff; border: 1px solid #cfd8e5; border-radius: 10px;
+  font: 600 22px var(--mono); transition: box-shadow .15s;
+}
+.ratio-box:focus-within, .number-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #2052dc1a; }
+.ratio-box:has([aria-invalid=true]), .number-box:has([aria-invalid=true]) { border-color: #c03230; }
+.ratio-box { padding: 0 14px; width: 154px; height: 44px; gap: 10px; }
+.ratio-box span { white-space: nowrap; color: var(--muted); font-size: 18px; }
+.ratio-box input { text-align: right; font-size: 20px; }
+#presets { display: grid; gap: 9px; grid-template-columns: repeat(4, 1fr); margin: 18px 0 28px; }
+#presets button { font: 15px var(--mono); border-radius: 8px; background: #f2f5fa; color: #41516b; min-height: 41px; }
+#presets button:hover { background: #e3ebfc; }
+#presets [aria-pressed=true], #presets [aria-pressed=true]:hover { color: white; background: var(--blue); }
+.field { padding-top: 24px; }
+#presets + .field { border-top: 1px solid #e5eaf1; }
+.number-box { padding: 0 6px 0 16px; height: 66px; margin-top: 10px; }
+.number-box input { font-size: 30px; height: 100%; }
+.number-box select { font: 500 17px var(--mono); padding: 7px 4px; border-radius: 4px; color: #43526a; }
+.number-box select:hover { background: #f1f5fc; }
+.copy { flex-shrink: 0; height: 42px; width: 42px; justify-content: center; color: #62748d; border-left: 1px solid var(--line); margin-left: 12px; }
+#error { color: #b62523; font-size: 14px; margin-top: 14px; }
+#error:empty { display: none; }
+.blueprint {
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: white; background-color: #1749ca;
+  background-image: linear-gradient(#ffffff0e 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0e 1px, transparent 1px),
+    radial-gradient(ellipse at 20% 20%, #2961df, transparent 80%);
+  background-size: 24px 24px, 24px 24px, auto;
+  background-position: center;
+}
+.drawing-title { font-size: 14px; color: #e2edff; gap: 12px; }
+.drawing-title span { flex-shrink: 0; }
+.drawing-title strong { font: 600 17px var(--mono); color: white; overflow-wrap: anywhere; text-align: right; }
+.drawing { width: 100%; display: block; margin-block: 12px; overflow: visible; }
+#dimension-text { font: 600 16px var(--mono); fill: white; stroke: #1d50cf; stroke-width: 8px; stroke-linejoin: round; paint-order: stroke; }
+.equation { border-top: 1px solid #ffffff52; padding-top: 20px; }
+.equation span { color: #d5e4ff; font-size: 13px; }
+output { display: block; margin-top: 8px; font: 600 clamp(17px, 1.8vw, 22px)/1.4 var(--mono); overflow-wrap: anywhere; }
+.footnote { font-size: 13px; color: #637188; margin: 21px 0 40px; line-height: 1.7; }
+dialog { width: min(440px, 90%); padding: 30px; color: inherit; border: none; border-radius: 16px; }
+dialog::backdrop { background: #0e1c3e77; }
+dialog ol { padding-left: 1.3em; }
+dialog p, dialog li { font-size: 15px; line-height: 1.7; margin: 10px 0; color: #42516b; }
+.primary { width: 100%; padding: 12px; font-weight: 600; background: var(--blue); border-radius: 8px; color: white; margin-top: 12px; }
+#toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; border-radius: 8px; padding: 12px 18px; font-size: 14px; max-width: 90%; width: max-content; }
+#toast:empty { display: none; }
+@media (max-width: 920px) {
+  .wrap { width: calc(100% - 48px); }
+  .controls, .blueprint { padding: 24px; }
+  .number-box input { font-size: 24px; }
+  .copy { margin-left: 5px; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(530px, calc(100% - 32px)); }
+  .bar { height: 58px; }
+  .brand { font-size: 19px; gap: 6px; }
+  .brand svg { width: 30px; }
+  .heading { margin: 23px 0 18px; align-items: flex-start; position: relative; }
+  .heading p { margin-top: 6px; font-size: 13px; }
+  .heading button { position: absolute; top: 0; right: 0; }
+  h1 { font-size: 25px; line-height: 40px; }
+  .workspace { grid-template-columns: 1fr; border-radius: 14px; }
+  .controls, .blueprint { padding: 22px 20px; }
+  #presets { gap: 6px; margin: 15px 0 20px; }
+  #presets button { font-size: 14px; }
+  .field { padding-top: 18px; }
+  .number-box { height: 58px; padding-left: 12px; }
+  .drawing { max-height: 275px; }
+  .equation { padding-top: 15px; }
+  .footnote { margin: 15px 0 24px; }
+}

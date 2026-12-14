@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="建筑比例尺换算器，支持实际长度和图纸长度双向换算，可离线使用。">
+  <title>建筑比例尺换算 · 尺间</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scale.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy-icon" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="13" rx="2"/>
+      <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="36" height="36" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 3h4l26 26v4H3zM10 16v10h10z"/>
+          <path d="M3 10h3M3 15h4M3 20h3M3 25h4M3 30h3" stroke="white" stroke-width="1.5"/>
+        </svg>
+        尺间
+      </div>
+      <button class="link" id="help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1.1-2 2.8M12 17h.01"/></svg>
+        使用说明
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>建筑比例尺换算</h1>
+        <p>输入实际长度或图纸长度，另一项会自动换算。</p>
+      </div>
+      <button class="link" id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>
+        重置
+      </button>
+    </div>
+    <div class="workspace">
+      <section class="controls" aria-label="换算设置">
+        <div class="ratio-line">
+          <label for="ratio">比例尺</label>
+          <div class="ratio-box">
+            <span>1 :</span>
+            <input id="ratio" value="100" aria-label="比例尺分母" inputmode="decimal" autocomplete="off" maxlength="24">
+          </div>
+        </div>
+        <div id="presets" role="group" aria-label="常用比例尺"></div>
+        <div class="field">
+          <label for="real">实际长度</label>
+          <div class="number-box">
+            <input id="real" inputmode="decimal" value="6" autocomplete="off" maxlength="32">
+            <select id="real-unit" aria-label="实际长度单位">
+              <option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option>
+            </select>
+            <button class="copy" data-for="real" aria-label="复制实际长度" title="复制实际长度">
+              <svg aria-hidden="true"><use href="#copy-icon"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="paper">图纸长度</label>
+          <div class="number-box">
+            <input id="paper" inputmode="decimal" value="60" autocomplete="off" maxlength="32">
+            <select id="paper-unit" aria-label="图纸长度单位">
+              <option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option>
+            </select>
+            <button class="copy" data-for="paper" aria-label="复制图纸长度" title="复制图纸长度">
+              <svg aria-hidden="true"><use href="#copy-icon"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="blueprint" aria-label="换算示意">
+        <div class="drawing-title">
+          <span>尺寸示意</span>
+          <strong id="drawing-scale">1 : 100</strong>
+        </div>
+        <svg class="drawing" viewBox="0 0 500 344" aria-hidden="true">
+          <g id="building"></g>
+          <g id="dimension" transform="translate(28 222.5) rotate(26.565)">
+            <path d="M-6 8L39 -52 M200 8L245 -52 M-7 0H213" stroke="currentColor" stroke-width="1" fill="none"/>
+            <path d="M-4 4L4 -4 M202 4L210 -4" stroke="currentColor" stroke-width="2.8"/>
+            <text id="dimension-text" x="103" y="5" text-anchor="middle">6 m</text>
+          </g>
+        </svg>
+        <div class="equation">
+          <span>换算过程</span>
+          <output id="formula" aria-live="polite" aria-atomic="true">6000 mm ÷ 100 = 60 mm</output>
+        </div>
+      </section>
+    </div>
+    <p class="footnote">示意图仅标注尺寸，不能直接用屏幕量取长度。打印图纸时请核对输出比例。</p>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">怎么使用</h2>
+    <ol>
+      <li>选择常用比例，或直接修改比例尺分母。例如图纸标注 1:250，就填 250。</li>
+      <li>在任一长度框输入数值。更改比例时，最后输入的那一项保持不变。</li>
+      <li>切换单位会保留原长度。点击复制图标可复制带单位的结果。</li>
+    </ol>
+    <p>例如比例为 1:100 时，图上 60 mm 代表实际 6 m。若打印时缩放，原比例就会改变。</p>
+    <form method="dialog"><button class="primary">知道了</button></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
